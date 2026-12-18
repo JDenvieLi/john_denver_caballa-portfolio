@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PesoSplit allowance and bill splitter">
+  <title>PesoSplit - Allowance &amp; Bill Splitter</title>
+  <link rel="icon" type="image/x-icon" href="media/PesoSplit Tracker Favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080c14;
+      --surface: rgba(19, 27, 44, 0.78);
+      --surface-light: rgba(30, 41, 59, 0.65);
+      --border: rgba(255, 255, 255, 0.08);
+      --primary: #8b5cf6;
+      --primary-glow: rgba(139, 92, 246, 0.35);
+      --emerald: #10b981;
+      --danger: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1rem;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .glow-orb {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      filter: blur(130px);
+      z-index: -1;
+      opacity: 0.42;
+      animation: floatOrb 14s infinite alternate ease-in-out;
+    }
+
+    .orb-purple {
+      top: -110px;
+      left: -90px;
+      background: var(--primary);
+    }
+
+    .orb-emerald {
+      right: -90px;
+      bottom: -110px;
+      background: var(--emerald);
+      animation-delay: -7s;
+    }
+
+    @keyframes floatOrb {
+      to { transform: translate(45px, 50px) scale(1.15); }
+    }
+
+    .dashboard {
+      width: 100%;
+      max-width: 960px;
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      background: var(--surface);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.6rem, 4vw, 2.25rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 35%, var(--primary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      margin-top: 0.25rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .split-control {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      min-width: 180px;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .split-control label,
+    .budget-box label {
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      padding: 1.35rem;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.72);
+    }
+
+    .kpi-card.highlight {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), rgba(15, 23, 42, 0.8));
+    }
+
+    .kpi-title {
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .kpi-amount {
+      font-size: 1.75rem;
+      font-weight: 800;
+    }
+
+    .controls-panel {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 1rem;
+      align-items: end;
+      margin-bottom: 1.75rem;
+      padding: 1.15rem;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.6);
+    }
+
+    .budget-box {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .expense-form {
+      display: grid;
+      grid-template-columns: 1.8fr 1.2fr 1fr auto;
+      gap: 0.75rem;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      outline: none;
+      background: var(--surface-light);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+
+    .btn {
+      padding: 0.78rem 1.35rem;
+      border: none;
+      border-radius: 11px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #6d28d9);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -4px var(--primary-glow);
+    }
+
+    .breakdown-section {
+      margin-bottom: 1.75rem;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .section-head h2 {
+      font-size: 1.05rem;
+    }
+
+    .section-head span {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .category-bars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .cat-pill {
+      padding: 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    .cat-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.82rem;
+    }
+
+    .bar-track {
+      height: 6px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--emerald));
+      transition: width 0.45s ease;
+    }
+
+    .expense-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .expense-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1.15rem;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      background: rgba(30, 41, 59, 0.5);
+    }
+
+    .item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .item-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .item-cat {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    .item-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .item-price {
+      color: #34d399;
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .btn-del {
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 9px;
+      background: rgba(239, 68, 68, 0.14);
+      color: var(--danger);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .btn-del:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .empty-state {
+      padding: 1.5rem;
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 820px) {
+      .dashboard { padding: 1.5rem; }
+      .kpi-grid { grid-template-columns: 1fr; }
+      .controls-panel { grid-template-columns: 1fr; }
+      .expense-form { grid-template-columns: 1fr 1fr; }
+      .expense-form input[type="text"],
+      .expense-form .btn-primary { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow-orb orb-purple"></div>
+  <div class="glow-orb orb-emerald"></div>
+
+  <main class="dashboard">
+    <header>
+      <div>
+        <h1>PesoSplit Tracker</h1>
+        <p>Track allowance, categorize spending, and split bills in ₱</p>
+      </div>
+      <div class="split-control">
+        <label for="people-count">Split between (people)</label>
+        <input type="number" id="people-count" min="1" max="50" value="3">
+      </div>
+    </header>
+
+    <section class="kpi-grid" aria-label="Expense summary">
+      <div class="kpi-card">
+        <div class="kpi-title">Total Expenses</div>
+        <div class="kpi-amount" id="total-expenses">₱0.00</div>
+      </div>
+      <div class="kpi-card highlight">
+        <div class="kpi-title">Per Person Share</div>
+        <div class="kpi-amount" id="per-person">₱0.00</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Remaining Allowance</div>
+        <div class="kpi-amount" id="remaining-budget">₱0.00</div>
+      </div>
+    </section>
+
+    <section class="controls-panel" aria-label="Expense controls">
+      <div class="budget-box">
+        <label for="allowance-input">Total Budget / Allowance (₱)</label>
+        <input type="number" id="allowance-input" min="0" step="0.01" value="3000">
+      </div>
+
+      <form class="expense-form" id="expense-form">
+        <input type="text" id="item-name" placeholder="Expense name" maxlength="80" required aria-label="Expense name">
+        <select id="item-category" aria-label="Expense category">
+          <option>Food &amp; Drinks</option>
+          <option>Commute</option>
+          <option>School &amp; Print</option>
+          <option>Bills &amp; Load</option>
+          <option>Leisure</option>
+        </select>
+        <input type="number" id="item-amount" min="0.01" step="0.01" placeholder="Amount" required aria-label="Expense amount">
+        <button type="submit" class="btn btn-primary">+ Add Expense</button>
+      </form>
+    </section>
+
+    <section class="breakdown-section">
+      <div class="section-head">
+        <h2>Spending Breakdown</h2>
+        <span id="expense-count">0 items</span>
+      </div>
+      <div class="category-bars" id="category-bars"></div>
+    </section>
+
+    <section class="expense-list" id="expense-list" aria-live="polite"></section>
+  </main>
+
+  <script>
+    const allowanceInput = document.getElementById("allowance-input");
+    const peopleCountInput = document.getElementById("people-count");
+    const expenseForm = document.getElementById("expense-form");
+    const expenseListEl = document.getElementById("expense-list");
+    const categoryBarsEl = document.getElementById("category-bars");
+    const totalExpensesEl = document.getElementById("total-expenses");
+    const perPersonEl = document.getElementById("per-person");
+    const remainingBudgetEl = document.getElementById("remaining-budget");
+    const expenseCountEl = document.getElementById("expense-count");
+
+    let expenses = [
+      { id: 1, name: "Group Lunch (Silog & Drinks)", category: "Food & Drinks", amount: 540 },
+      { id: 2, name: "Jeepney & Tricycle Fare", category: "Commute", amount: 180 },
+      { id: 3, name: "Thesis Printing & Binding", category: "School & Print", amount: 320 }
+    ];
+
+    const categories = ["Food & Drinks", "Commute", "School & Print", "Bills & Load", "Leisure"];
+
+    function escapeHTML(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function formatPeso(amount) {
+      return "₱" + amount.toLocaleString("en-PH", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function renderApp() {
+      const allowance = Number.parseFloat(allowanceInput.value) || 0;
+      const people = Math.max(1, Number.parseInt(peopleCountInput.value, 10) || 1);
+      const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+      const remaining = allowance - total;
+
+      totalExpensesEl.textContent = formatPeso(total);
+      perPersonEl.textContent = formatPeso(total / people);
+      remainingBudgetEl.textContent = formatPeso(remaining);
+      remainingBudgetEl.style.color = remaining < 0 ? "#ef4444" : "#34d399";
+      expenseCountEl.textContent = `${expenses.length} item${expenses.length === 1 ? "" : "s"}`;
+
+      renderCategoryBars(total);
+      renderExpenseList();
+    }
+
+    function renderCategoryBars(total) {
+      categoryBarsEl.replaceChildren();
+
+      categories.forEach(category => {
+        const categoryTotal = expenses
+          .filter(expense => expense.category === category)
+          .reduce((sum, expense) => sum + expense.amount, 0);
+        const percent = total > 0 ? Math.round(categoryTotal / total * 100) : 0;
+
+        const pill = document.createElement("div");
+        pill.className = "cat-pill";
+        pill.innerHTML = `
+          <div class="cat-top">
+            <strong>${escapeHTML(category)}</strong>
+            <span>${percent}%</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: ${percent}%"></div>
+          </div>
+        `;
+        categoryBarsEl.appendChild(pill);
+      });
+    }
+
+    function renderExpenseList() {
+      expenseListEl.replaceChildren();
+
+      if (expenses.length === 0) {
+        const emptyState = document.createElement("div");
+        emptyState.className = "empty-state";
+        emptyState.textContent = "No expenses added yet.";
+        expenseListEl.appendChild(emptyState);
+        return;
+      }
+
+      expenses.forEach(expense => {
+        const row = document.createElement("div");
+        row.className = "expense-item";
+        row.innerHTML = `
+          <div class="item-info">
+            <span class="item-title">${escapeHTML(expense.name)}</span>
+            <span class="item-cat">${escapeHTML(expense.category)}</span>
+          </div>
+          <div class="item-right">
+            <span class="item-price">${formatPeso(expense.amount)}</span>
+            <button type="button" class="btn-del" title="Delete expense" aria-label="Delete ${escapeHTML(expense.name)}">✕</button>
+          </div>
+        `;
+        row.querySelector(".btn-del").addEventListener("click", () => {
+          expenses = expenses.filter(item => item.id !== expense.id);
+          renderApp();
+        });
+        expenseListEl.appendChild(row);
+      });
+    }
+
+    expenseForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const nameInput = document.getElementById("item-name");
+      const categoryInput = document.getElementById("item-category");
+      const amountInput = document.getElementById("item-amount");
+      const amount = Number.parseFloat(amountInput.value);
+
+      if (!nameInput.value.trim() || !Number.isFinite(amount) || amount <= 0) return;
+
+      expenses.unshift({
+        id: Date.now(),
+        name: nameInput.value.trim(),
+        category: categoryInput.value,
+        amount
+      });
+
+      expenseForm.reset();
+      renderApp();
+    });
+
+    allowanceInput.addEventListener("input", renderApp);
+    peopleCountInput.addEventListener("input", renderApp);
+    renderApp();
+  </script>
+</body>
+</html>

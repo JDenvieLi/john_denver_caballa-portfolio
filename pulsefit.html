@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PulseFit workout and habit tracker">
+  <title>PulseFit - Workout &amp; Habit Tracker</title>
+  <link rel="icon" type="image/x-icon" href="media/PulseFit Tracker Favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --card-bg: rgba(20, 28, 46, 0.78);
+      --border: rgba(255, 255, 255, 0.08);
+      --primary: #f97316;
+      --primary-glow: rgba(249, 115, 22, 0.35);
+      --secondary: #06b6d4;
+      --success: #10b981;
+      --danger: #ef4444;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Plus Jakarta Sans", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 2rem 1rem;
+      overflow-x: hidden;
+      background: var(--bg-dark);
+      color: var(--text-main);
+    }
+
+    .orb {
+      position: fixed;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      filter: blur(130px);
+      z-index: -1;
+      opacity: 0.4;
+      animation: drift 14s infinite alternate ease-in-out;
+    }
+
+    .orb-1 {
+      top: -120px;
+      right: -80px;
+      background: var(--primary);
+    }
+
+    .orb-2 {
+      bottom: -120px;
+      left: -80px;
+      background: var(--secondary);
+      animation-delay: -7s;
+    }
+
+    @keyframes drift {
+      to { transform: translate(-45px, 55px) scale(1.15); }
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 960px;
+      padding: 2.5rem;
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      background: var(--card-bg);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    header {
+      margin-bottom: 2rem;
+    }
+
+    .brand h1 {
+      font-size: clamp(1.6rem, 4vw, 2.25rem);
+      font-weight: 800;
+      background: linear-gradient(135deg, #fff 35%, var(--primary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand p {
+      margin-top: 0.25rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .metric-card {
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.72);
+    }
+
+    .metric-label {
+      margin-bottom: 0.4rem;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .metric-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+
+    .progress-wrap {
+      height: 8px;
+      margin-top: 0.6rem;
+      overflow: hidden;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--success));
+      transition: width 0.45s ease;
+    }
+
+    .workout-form {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 0.8fr 0.8fr auto;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      outline: none;
+      background: rgba(30, 41, 59, 0.75);
+      color: var(--text-main);
+      font-size: 0.92rem;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.78rem 1.35rem;
+      border: none;
+      border-radius: 11px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.25s ease;
+    }
+
+    .btn-add {
+      background: linear-gradient(135deg, var(--primary), #ea580c);
+      color: #fff;
+    }
+
+    .btn-add:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -4px var(--primary-glow);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-chip {
+      padding: 0.45rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .filter-chip.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .workout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 1rem;
+    }
+
+    .workout-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(30, 41, 59, 0.55);
+      transition: all 0.25s ease;
+    }
+
+    .workout-card.completed {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .workout-card.completed h3 {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .category-tag {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.15);
+      color: #22d3ee;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .workout-card h3 {
+      margin-top: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .workout-meta {
+      margin-top: 0.25rem;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-check {
+      flex: 1;
+      padding: 0.55rem;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      font-size: 0.84rem;
+    }
+
+    .btn-check:hover {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-remove {
+      padding: 0.55rem 0.85rem;
+      background: rgba(239, 68, 68, 0.14);
+      color: var(--danger);
+      font-size: 0.84rem;
+    }
+
+    .btn-remove:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 2rem;
+      border: 1px dashed var(--border);
+      border-radius: 18px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 780px) {
+      .app-shell { padding: 1.5rem; }
+      .stats-row { grid-template-columns: 1fr; }
+      .workout-form { grid-template-columns: 1fr 1fr; }
+      .workout-form input[type="text"],
+      .workout-form select,
+      .workout-form .btn-add { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <main class="app-shell">
+    <header>
+      <div class="brand">
+        <h1>PulseFit Workout Tracker</h1>
+        <p>Log daily exercises, track sets &amp; reps, and monitor completion</p>
+      </div>
+    </header>
+
+    <section class="stats-row" aria-label="Workout statistics">
+      <div class="metric-card">
+        <div class="metric-label">Total Exercises</div>
+        <div class="metric-value" id="total-count">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Total Volume (Reps)</div>
+        <div class="metric-value" id="total-volume">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Daily Completion</div>
+        <div class="metric-value" id="completion-text">0%</div>
+        <div class="progress-wrap">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </section>
+
+    <form class="workout-form" id="workout-form">
+      <input type="text" id="exercise-name" placeholder="Exercise name" maxlength="80" required aria-label="Exercise name">
+      <select id="exercise-category" aria-label="Exercise category">
+        <option>Strength</option>
+        <option>Cardio</option>
+        <option>Core</option>
+        <option>Mobility</option>
+      </select>
+      <input type="number" id="exercise-sets" min="1" max="99" value="3" required aria-label="Sets">
+      <input type="number" id="exercise-reps" min="1" max="999" value="10" required aria-label="Reps">
+      <button type="submit" class="btn btn-add">+ Log</button>
+    </form>
+
+    <div class="filter-bar" id="filter-bar" aria-label="Workout filters">
+      <button type="button" class="filter-chip active" data-filter="All">All</button>
+      <button type="button" class="filter-chip" data-filter="Strength">Strength</button>
+      <button type="button" class="filter-chip" data-filter="Cardio">Cardio</button>
+      <button type="button" class="filter-chip" data-filter="Core">Core</button>
+      <button type="button" class="filter-chip" data-filter="Mobility">Mobility</button>
+    </div>
+
+    <section class="workout-grid" id="workout-grid" aria-live="polite"></section>
+  </main>
+
+  <script>
+    const workoutForm = document.getElementById("workout-form");
+    const workoutGrid = document.getElementById("workout-grid");
+    const filterBar = document.getElementById("filter-bar");
+    const totalCountEl = document.getElementById("total-count");
+    const totalVolumeEl = document.getElementById("total-volume");
+    const completionTextEl = document.getElementById("completion-text");
+    const progressFillEl = document.getElementById("progress-fill");
+
+    let currentFilter = "All";
+    let workouts = [
+      { id: 1, name: "Incline Push-Ups", category: "Strength", sets: 4, reps: 15, done: true },
+      { id: 2, name: "Jump Rope Intervals", category: "Cardio", sets: 5, reps: 50, done: false },
+      { id: 3, name: "Plank Shoulder Taps", category: "Core", sets: 3, reps: 20, done: false },
+      { id: 4, name: "Bodyweight Squats", category: "Strength", sets: 4, reps: 15, done: false }
+    ];
+
+    function escapeHTML(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function renderWorkouts() {
+      workoutGrid.replaceChildren();
+      const filtered = currentFilter === "All"
+        ? workouts
+        : workouts.filter(workout => workout.category === currentFilter);
+
+      if (filtered.length === 0) {
+        const emptyState = document.createElement("div");
+        emptyState.className = "empty-state";
+        emptyState.textContent = `No ${currentFilter.toLowerCase()} workouts yet.`;
+        workoutGrid.appendChild(emptyState);
+      }
+
+      filtered.forEach(workout => {
+        const card = document.createElement("article");
+        card.className = `workout-card${workout.done ? " completed" : ""}`;
+        card.innerHTML = `
+          <div>
+            <div class="card-top">
+              <span class="category-tag">${escapeHTML(workout.category)}</span>
+            </div>
+            <h3>${escapeHTML(workout.name)}</h3>
+            <p class="workout-meta">${workout.sets} sets × ${workout.reps} reps (${workout.sets * workout.reps} total)</p>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn btn-check">${workout.done ? "✓ Completed" : "Mark Done"}</button>
+            <button type="button" class="btn btn-remove" aria-label="Remove ${escapeHTML(workout.name)}">✕</button>
+          </div>
+        `;
+        card.querySelector(".btn-check").addEventListener("click", () => toggleWorkout(workout.id));
+        card.querySelector(".btn-remove").addEventListener("click", () => deleteWorkout(workout.id));
+        workoutGrid.appendChild(card);
+      });
+
+      updateStats();
+    }
+
+    function updateStats() {
+      const completed = workouts.filter(workout => workout.done).length;
+      const volume = workouts.reduce((sum, workout) => sum + workout.sets * workout.reps, 0);
+      const percent = workouts.length === 0 ? 0 : Math.round(completed / workouts.length * 100);
+
+      totalCountEl.textContent = String(workouts.length);
+      totalVolumeEl.textContent = volume.toLocaleString();
+      completionTextEl.textContent = `${percent}%`;
+      progressFillEl.style.width = `${percent}%`;
+    }
+
+    function toggleWorkout(id) {
+      workouts = workouts.map(workout =>
+        workout.id === id ? { ...workout, done: !workout.done } : workout
+      );
+      renderWorkouts();
+    }
+
+    function deleteWorkout(id) {
+      workouts = workouts.filter(workout => workout.id !== id);
+      renderWorkouts();
+    }
+
+    workoutForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const nameInput = document.getElementById("exercise-name");
+      const categoryInput = document.getElementById("exercise-category");
+      const setsInput = document.getElementById("exercise-sets");
+      const repsInput = document.getElementById("exercise-reps");
+
+      workouts.unshift({
+        id: Date.now(),
+        name: nameInput.value.trim(),
+        category: categoryInput.value,
+        sets: Number.parseInt(setsInput.value, 10),
+        reps: Number.parseInt(repsInput.value, 10),
+        done: false
+      });
+
+      workoutForm.reset();
+      document.getElementById("exercise-sets").value = "3";
+      document.getElementById("exercise-reps").value = "10";
+      renderWorkouts();
+    });
+
+    filterBar.addEventListener("click", event => {
+      const button = event.target.closest(".filter-chip");
+      if (!button) return;
+
+      document.querySelectorAll(".filter-chip").forEach(chip => chip.classList.remove("active"));
+      button.classList.add("active");
+      currentFilter = button.dataset.filter;
+      renderWorkouts();
+    });
+
+    renderWorkouts();
+  </script>
+</body>
+</html>

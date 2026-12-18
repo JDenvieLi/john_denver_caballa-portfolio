@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of John Denver Caballa - Junior Programmer">
+  <link rel="icon" type="image/x-icon" href="media/favicon.ico">
+  <title>John Denver Caballa | Portfolio</title>
+  <style>
+    /* ========== RESET & VARIABLES ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #050505;
+      --bg-elevated: rgba(18, 18, 22, 0.65);
+      --header-scrolled: rgba(5, 5, 5, 0.78);
+      --nav-mobile-bg: rgba(5, 5, 5, 0.95);
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --placeholder: #666;
+      --blue: #3b82f6;
+      --blue-glow: rgba(59, 130, 246, 0.45);
+      --green: #22c55e;
+      --green-glow: rgba(34, 197, 94, 0.4);
+      --accent-secondary: #60a5fa;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.18);
+      --surface-subtle: rgba(255, 255, 255, 0.04);
+      --surface-hover: rgba(255, 255, 255, 0.07);
+      --tooltip-bg: rgba(14, 16, 22, 0.96);
+      --orb-opacity: 0.45;
+      --orb-1-color: var(--blue);
+      --orb-2-color: var(--green);
+      --orb-3-color: #6366f1;
+      --project-img-bg: linear-gradient(135deg, #0f172a, #1e1b4b);
+      --project-img-fade: rgba(5, 5, 5, 0.72);
+      --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      --photo-frame-colors: #3b82f6, #22c55e, #a78bfa, #3b82f6;
+      --photo-confetti-colors: #3b82f6, #22c55e, #facc15, #a78bfa;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elevated: rgba(255, 255, 255, 0.78);
+      --header-scrolled: rgba(248, 250, 252, 0.85);
+      --nav-mobile-bg: rgba(248, 250, 252, 0.97);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --placeholder: #94a3b8;
+      --blue-glow: rgba(59, 130, 246, 0.25);
+      --green-glow: rgba(34, 197, 94, 0.25);
+      --accent-secondary: #60a5fa;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-hover: rgba(15, 23, 42, 0.2);
+      --surface-subtle: rgba(15, 23, 42, 0.04);
+      --surface-hover: rgba(15, 23, 42, 0.07);
+      --tooltip-bg: rgba(255, 255, 255, 0.98);
+      --orb-opacity: 0.24;
+      --orb-1-color: var(--blue);
+      --orb-2-color: var(--green);
+      --orb-3-color: #6366f1;
+      --project-img-bg: linear-gradient(135deg, #dbeafe, #dcfce7);
+      --project-img-fade: rgba(248, 250, 252, 0.45);
+      --glass-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+      --photo-frame-colors: #2563eb, #06b6d4, #8b5cf6, #2563eb;
+      --photo-confetti-colors: #2563eb, #06b6d4, #f59e0b, #8b5cf6;
+    }
+
+    html[data-theme="pink"] {
+      --bg: #fff5f9;
+      --bg-elevated: rgba(255, 255, 255, 0.68);
+      --header-scrolled: rgba(255, 245, 249, 0.84);
+      --nav-mobile-bg: rgba(255, 245, 249, 0.96);
+      --text: #2a0d1d;
+      --text-muted: #7c3a5d;
+      --placeholder: #c48aa8;
+      --blue: #ec4899;
+      --blue-glow: rgba(236, 72, 153, 0.28);
+      --green: #db2777;
+      --green-glow: rgba(219, 39, 119, 0.26);
+      --accent-secondary: #c084fc;
+      --border: rgba(236, 72, 153, 0.16);
+      --border-hover: rgba(236, 72, 153, 0.36);
+      --surface-subtle: rgba(244, 114, 182, 0.08);
+      --surface-hover: rgba(244, 114, 182, 0.15);
+      --tooltip-bg: rgba(255, 250, 252, 0.97);
+      --orb-opacity: 0.36;
+      --orb-1-color: #f472b6;
+      --orb-2-color: #c084fc;
+      --orb-3-color: #fb7185;
+      --project-img-bg: linear-gradient(135deg, #fce7f3, #f3e8ff);
+      --project-img-fade: rgba(255, 245, 249, 0.38);
+      --glass-shadow: 0 14px 34px rgba(219, 39, 119, 0.09);
+      --photo-frame-colors: #ec4899, #c084fc, #fb7185, #ec4899;
+      --photo-confetti-colors: #ec4899, #c084fc, #fb7185, #fbbf24;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+    }
+
+    html[data-theme="pink"] body {
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(244, 114, 182, 0.16), transparent 45%),
+        radial-gradient(circle at 88% 24%, rgba(192, 132, 252, 0.14), transparent 45%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ========== ANIMATED BACKGROUND ========== */
+    .bg-orbs {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: var(--orb-opacity);
+      transition: opacity 0.45s ease, background 0.5s ease;
+      animation: float 18s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, var(--orb-1-color) 0%, transparent 70%);
+      top: -120px;
+      left: -80px;
+    }
+
+    .orb-2 {
+      width: 380px;
+      height: 380px;
+      background: radial-gradient(circle, var(--orb-2-color) 0%, transparent 70%);
+      bottom: 10%;
+      right: -100px;
+      animation-delay: -6s;
+      animation-duration: 22s;
+    }
+
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, var(--orb-3-color) 0%, transparent 70%);
+      top: 45%;
+      left: 30%;
+      opacity: calc(var(--orb-opacity) * 0.55);
+      animation-delay: -12s;
+      animation-duration: 26s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(40px, -30px) scale(1.05); }
+      66% { transform: translate(-30px, 20px) scale(0.95); }
+    }
+
+    /* ========== LAYOUT ========== */
+    .container {
+      width: min(92%, 1100px);
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 100px 0;
+      position: relative;
+    }
+
+    /* ========== GLASS UTILITY ========== */
+    .glass {
+      background: var(--bg-elevated);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--glass-shadow);
+      transition: background-color 0.4s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    html[data-theme="pink"] .glass {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.76), rgba(253, 242, 248, 0.58));
+      border-color: rgba(236, 72, 153, 0.18);
+    }
+
+    /* ========== HEADER ========== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      padding: 14px 0;
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+
+    header.scrolled {
+      background: var(--header-scrolled);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--blue), var(--accent-secondary), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.25s;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+      border-radius: 2px;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* Animated Theme Toggle Button (Dark / Light / Pink) */
+    .theme-toggle {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hover);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      overflow: hidden;
+      transition:
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease,
+        background-color 0.3s ease,
+        box-shadow 0.3s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue);
+      background: var(--surface-hover);
+      box-shadow: 0 6px 20px var(--blue-glow);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.95);
+    }
+
+    .theme-toggle.switching .theme-icon-wrap {
+      animation: themeSpinPop 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes themeSpinPop {
+      0% { transform: rotate(0deg) scale(0.75); }
+      55% { transform: rotate(195deg) scale(1.18); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    .theme-icon-wrap {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
+    .theme-glyph {
+      position: absolute;
+      opacity: 0;
+      transform: rotate(-85deg) scale(0.45);
+      transition: opacity 0.28s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] .glyph-light,
+    html[data-theme="light"] .glyph-pink,
+    html[data-theme="pink"] .glyph-dark {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+    }
+
+    html[data-theme="light"] .theme-toggle {
+      border-color: rgba(59, 130, 246, 0.35);
+      box-shadow: 0 2px 12px rgba(59, 130, 246, 0.12);
+    }
+
+    html[data-theme="pink"] .theme-toggle {
+      border-color: rgba(236, 72, 153, 0.42);
+      background: linear-gradient(135deg, rgba(244, 114, 182, 0.16), rgba(192, 132, 252, 0.14));
+      box-shadow: 0 4px 18px rgba(236, 72, 153, 0.2);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.6rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    /* ========== HERO ========== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.9s ease forwards 0.2s;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--green);
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      margin-bottom: 24px;
+      transition: all 0.35s ease;
+    }
+
+    html[data-theme="pink"] .badge {
+      color: #be185d;
+      background: rgba(244, 114, 182, 0.16);
+      border-color: rgba(236, 72, 153, 0.3);
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green-glow);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.85); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4rem);
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 .gradient {
+      background: linear-gradient(135deg, var(--blue) 0%, var(--accent-secondary) 48%, var(--green) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      background-size: 200% auto;
+      animation: shimmer 6s linear infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .hero .subtitle {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), #2563eb);
+      color: #fff;
+      box-shadow: 0 4px 24px var(--blue-glow);
+    }
+
+    html[data-theme="pink"] .btn-primary {
+      background: linear-gradient(135deg, #ec4899, #a855f7);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px var(--blue-glow);
+    }
+
+    .btn-outline {
+      background: var(--surface-subtle);
+      color: var(--text);
+      border: 1px solid var(--border-hover);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--green);
+      color: var(--green);
+      box-shadow: 0 0 20px var(--green-glow);
+      transform: translateY(-3px);
+    }
+
+    /* ========== SECTION TITLES ========== */
+    .section-header {
+      margin-bottom: 48px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .section-header.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-title .accent {
+      background: linear-gradient(135deg, var(--blue), var(--accent-secondary), var(--green));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 520px;
+      font-size: 1.05rem;
+    }
+
+    /* ========== ABOUT ========== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .about-card {
+      padding: 36px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease 0.15s, transform 0.7s ease 0.15s, background-color 0.4s ease, border-color 0.35s ease;
+    }
+
+    .about-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .about-card p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      font-size: 1.02rem;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .skill-tag {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      transition: all 0.25s ease;
+    }
+
+    .skill-tag:hover {
+      color: var(--blue);
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+      box-shadow: 0 0 16px var(--blue-glow);
+      transform: translateY(-2px);
+    }
+
+    @property --photo-frame-angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0deg;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      max-width: 420px;
+      min-width: 0;
+      justify-self: center;
+      aspect-ratio: 2126 / 3076;
+      height: auto;
+      position: relative;
+      overflow: visible;
+      isolation: isolate;
+      border: 0;
+      border-radius: 22px;
+      padding: 8px;
+      background: conic-gradient(from var(--photo-frame-angle, 0deg), var(--photo-frame-colors));
+      box-shadow: 0 10px 32px var(--blue-glow), 0 0 0 1px var(--border);
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: photoFrameTurn 7s linear infinite;
+      transition: opacity 0.7s ease 0.3s, transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    @keyframes photoFrameTurn {
+      to { --photo-frame-angle: 360deg; }
+    }
+
+    .photo-placeholder.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .photo-placeholder:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 5px;
+    }
+
+    .photo-placeholder img {
+      position: absolute;
+      inset: 8px;
+      z-index: 1;
+      width: calc(100% - 16px);
+      height: calc(100% - 16px);
+      object-fit: cover;
+      object-position: center;
+      border-radius: 15px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.16);
+    }
+
+    .photo-hint {
+      position: absolute;
+      z-index: 2;
+      left: 50%;
+      bottom: 24px;
+      padding: 8px 14px;
+      border: 1px solid var(--border-hover);
+      border-radius: 999px;
+      background: var(--tooltip-bg);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 12px) scale(0.94);
+      transition: opacity 0.22s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .photo-placeholder:focus-visible .photo-hint,
+    .photo-placeholder.celebrating .photo-hint {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .photo-confetti {
+      position: absolute;
+      z-index: 3;
+      top: var(--confetti-top);
+      left: var(--confetti-left);
+      width: 7px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--confetti-color);
+      pointer-events: none;
+      animation: photoConfettiBurst 850ms cubic-bezier(0.18, 0.72, 0.28, 1) forwards;
+    }
+
+    @keyframes photoConfettiBurst {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) rotate(0) scale(0.35);
+      }
+      12% { opacity: 1; }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--confetti-x), var(--confetti-y), 0) rotate(var(--confetti-rotation)) scale(0.7);
+      }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .photo-placeholder:hover {
+        transform: translateY(-6px) scale(1.015);
+        box-shadow: 0 18px 42px var(--blue-glow), 0 0 0 1px var(--border-hover);
+      }
+
+      .photo-placeholder:hover .photo-hint {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+      }
+    }
+
+    /* ========== PROJECTS ========== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      overflow: hidden;
+      transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, background-color 0.4s ease;
+      opacity: 0;
+      transform: translateY(28px);
+    }
+
+    .project-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .project-card:nth-child(1) { transition-delay: 0.1s; }
+    .project-card:nth-child(2) { transition-delay: 0.2s; }
+    .project-card:nth-child(3) { transition-delay: 0.3s; }
+
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-hover);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), 0 0 30px var(--blue-glow);
+    }
+
+    .project-img {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      background: var(--project-img-bg);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.4s ease;
+    }
+
+    .project-img::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, var(--project-img-fade));
+    }
+
+    .project-img img {
+      width: 100%;
+      height: 100%;
+      padding: 16px;
+      object-fit: contain;
+      position: relative;
+      z-index: 1;
+    }
+
+    .project-body {
+      padding: 24px;
+    }
+
+    .project-body h3 {
+      font-size: 1.2rem;
+      font-weight: 650;
+      margin-bottom: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .project-body p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .project-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--green);
+      position: relative;
+      transition: color 0.2s;
+    }
+
+    .project-links a:hover {
+      color: #16a34a;
+    }
+
+    html[data-theme="dark"] .project-links a:hover {
+      color: #4ade80;
+    }
+
+    html[data-theme="pink"] .project-links a:hover {
+      color: #9d174d;
+    }
+
+    .project-links a::after {
+      content: " →";
+      transition: transform 0.2s;
+      display: inline-block;
+    }
+
+    .project-links a:hover::after {
+      transform: translateX(3px);
+    }
+
+    /* ========== CONTACT ========== */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .contact-card {
+      padding: 36px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease, background-color 0.4s ease, border-color 0.35s ease;
+    }
+
+    .contact-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .contact-card > p {
+      color: var(--text-muted);
+      margin-bottom: 18px;
+      font-size: 1.02rem;
+    }
+
+    /* Gateway Switcher + Hover/Long-Press Tooltip */
+    .gateway-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .gateway-switch {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .gateway-option {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .gateway-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gateway-btn:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px var(--blue-glow);
+    }
+
+    .gateway-btn.active {
+      background: linear-gradient(135deg, var(--blue-glow), var(--green-glow));
+      color: var(--text);
+      box-shadow: 0 0 18px var(--blue-glow);
+      transform: scale(1.02);
+    }
+
+    .gateway-btn.long-pressing {
+      transform: scale(0.96);
+      box-shadow: 0 0 22px var(--green-glow);
+    }
+
+    .gateway-tooltip {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      width: max-content;
+      max-width: min(290px, 78vw);
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--tooltip-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-hover);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28), 0 0 20px var(--blue-glow);
+      color: var(--text);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      z-index: 30;
+      pointer-events: none;
+      opacity: 0;
+      transform: translate(-50%, 6px) scale(0.96);
+      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gateway-tooltip::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 6px solid transparent;
+      border-top-color: var(--border-hover);
+    }
+
+    .gateway-option:hover .gateway-tooltip,
+    .gateway-option.tooltip-open .gateway-tooltip {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .gateway-tip-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      opacity: 0.8;
+    }
+
+    /* Form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: formFadeIn 0.4s ease;
+    }
+
+    @keyframes formFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.25s, box-shadow 0.25s, background 0.25s, color 0.25s;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--placeholder);
+    }
+
+    .form-group input[type="text"]:focus,
+    .form-group input[type="email"]:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue);
+      background: var(--surface-hover);
+      box-shadow: 0 0 0 3px var(--blue-glow);
+    }
+
+    .form-group textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    /* Animated Collapsible File Section */
+    .file-section {
+      display: grid;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition:
+        grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.32s ease,
+        transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .file-section.collapsed {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transform: translateY(-8px) scale(0.97);
+      pointer-events: none;
+    }
+
+    .file-section-inner {
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 2px 0;
+    }
+
+    .file-section-inner > label {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* File Upload Dropzone */
+    .file-dropzone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 20px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px dashed var(--border-hover);
+      background: var(--surface-subtle);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+    }
+
+    .file-dropzone:hover,
+    .file-dropzone.dragover {
+      border-color: var(--blue);
+      background: var(--surface-hover);
+      box-shadow: 0 0 20px var(--blue-glow);
+      transform: translateY(-1px);
+    }
+
+    .file-dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .dropzone-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--surface-hover);
+      border: 1px solid var(--border-hover);
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      transition: transform 0.25s ease;
+    }
+
+    .file-dropzone:hover .dropzone-icon,
+    .file-dropzone.dragover .dropzone-icon {
+      transform: translateY(-3px) scale(1.06);
+    }
+
+    .dropzone-text {
+      font-size: 0.9rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .dropzone-text span {
+      color: var(--blue);
+      text-decoration: underline;
+    }
+
+    .dropzone-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* File Preview List */
+    .file-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .file-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      animation: fileSlideIn 0.28s ease forwards;
+      transition: border-color 0.2s, opacity 0.22s, transform 0.22s;
+    }
+
+    .file-item:hover {
+      border-color: var(--border-hover);
+    }
+
+    .file-item.removing {
+      opacity: 0;
+      transform: translateX(16px);
+    }
+
+    @keyframes fileSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .file-thumb {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+
+    .file-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .file-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .file-size {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .file-remove {
+      background: var(--surface-subtle);
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .file-remove:hover {
+      background: rgba(248, 113, 113, 0.16);
+      border-color: rgba(248, 113, 113, 0.4);
+      color: #ef4444;
+      transform: rotate(90deg);
+    }
+
+    /* Status & Spinner */
+    .form-status {
+      font-size: 0.9rem;
+      min-height: 22px;
+      color: var(--green);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .form-status.show {
+      opacity: 1;
+    }
+
+    .form-status.error {
+      color: #ef4444;
+    }
+
+    .btn-send {
+      width: 100%;
+      margin-top: 4px;
+    }
+
+    .btn-send:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none !important;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    .btn-send.loading .spinner {
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Success state */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 32px 12px;
+    }
+
+    .form-success.show {
+      display: block;
+      animation: successPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes successPop {
+      from {
+        opacity: 0;
+        transform: scale(0.92) translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .form-success .check {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: var(--surface-hover);
+      border: 1.5px solid var(--green);
+      box-shadow: 0 0 28px var(--green-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: var(--green);
+      animation: checkBounce 0.6s ease 0.1s both;
+    }
+
+    @keyframes checkBounce {
+      0% { transform: scale(0.5); opacity: 0; }
+      60% { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    .form-success h3 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .form-success p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+    }
+
+    .btn-another {
+      padding: 12px 24px;
+      font-size: 0.9rem;
+    }
+
+    /* Social links */
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    .contact-item:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+      transform: translateX(6px);
+      box-shadow: 0 0 24px var(--blue-glow);
+    }
+
+    .contact-item .icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .icon-gmail {
+      background: linear-gradient(135deg, var(--blue-glow), transparent);
+      color: var(--blue);
+      border: 1px solid var(--border-hover);
+    }
+
+    .icon-fb {
+      background: linear-gradient(135deg, var(--blue-glow), transparent);
+      color: var(--blue);
+      border: 1px solid var(--border-hover);
+    }
+
+    .icon-li {
+      background: linear-gradient(135deg, var(--green-glow), transparent);
+      color: var(--green);
+      border: 1px solid var(--border-hover);
+    }
+
+    .contact-item strong {
+      display: block;
+      font-size: 0.95rem;
+      margin-bottom: 2px;
+    }
+
+    .contact-item span {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      padding: 32px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      transition: border-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        padding: 16px 0;
+        background: var(--nav-mobile-bg);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links li {
+        padding: 12px 24px;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .theme-label {
+        display: none;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-placeholder {
+        max-width: min(420px, 100%);
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-card {
+        padding: 28px 22px;
+      }
+
+      section {
+        padding: 72px 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .photo-placeholder {
+        animation: none;
+        transition: opacity 0.2s ease;
+      }
+
+      .photo-placeholder:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Animated background orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ========== HEADER ========== -->
+  <header id="header">
+    <nav class="container">
+      <a href="#" class="logo">John Denver Caballa</a>
+
+      <div class="nav-right">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Switch to light mode" title="Cycle Dark / Light / Pink Mode">
+          <span class="theme-icon-wrap" aria-hidden="true">
+            <span class="theme-glyph glyph-light">☀️</span>
+            <span class="theme-glyph glyph-pink">🌸</span>
+            <span class="theme-glyph glyph-dark">🌙</span>
+          </span>
+          <span class="theme-label" id="themeLabel">Light</span>
+        </button>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          Available for work
+        </div>
+        <h1>
+          Hi, I'm <span class="gradient">John Denver Caballa</span><br>
+          Junior Programmer
+        </h1>
+        <p class="subtitle">
+          First-year BSIT student passionate about software development, databases, and clean user experiences.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">About <span class="accent">Me</span></h2>
+        <p class="section-desc">I build clean, reliable digital solutions with a focus on practical logic and thoughtful
+          design. Always eager to learn, solve real problems, and turn ideas into working code.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card glass">
+          <p>
+            I’m John Denver Caballa, a first-year BSIT student at Cavite State University – Imus Campus (2026–2027) and
+            an ICT honors graduate from San Nicolas III Senior High School. I enjoy building practical, data-driven
+            applications from the ground up—like a Student Record Book built with Java and SQL—as well as clean,
+            interactive web pages. Whether I’m structuring a database, debugging console logic, or refining a layout, I
+            like solving everyday problems with code that is straightforward and easy to use.
+          </p>
+          <p>
+            Right now, I’m sharpening my foundations in Java, SQL, and front-end web development using tools like Apache
+            NetBeans, Visual Studio, and GitHub. I’m actively looking for entry-level opportunities, internships, or
+            hands-on projects where I can contribute my skills, learn from experienced teams, and grow in the tech
+            industry.
+          </p>
+          <div class="skills">
+            <span class="skill-tag">HTML</span>
+            <span class="skill-tag">CSS</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">React</span>
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">UI/UX</span>
+          </div>
+        </div>
+        <div class="photo-placeholder" role="button" tabindex="0" aria-label="Celebrate John Denver Caballa's graduation photo">
+          <img src="media/John Denver Caballa Graduate.jpg" alt="John Denver Caballa graduation photo">
+          <span class="photo-hint" aria-hidden="true">A little celebration ✨</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROJECTS ========== -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Selected <span class="accent">Projects</span></h2>
+        <p class="section-desc">A few things I've built recently.</p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card glass">
+          <div class="project-img"><img src="media/WPA Calculator Favicon.png" alt="GWA Calculator"></div>
+          <div class="project-body">
+            <h3>GWA Calculator</h3>
+            <p>A simple calculator to compute the General Weighted Average (GWA) based on subject grades and units.</p>
+            <div class="project-links">
+              <a href="gwa-calculator.html" target="_blank" rel="noopener noreferrer">Live Demo</a>
+              <a href="[GitHub Repo URL]" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card glass">
+          <div class="project-img"><img src="media/PulseFit Tracker Favicon.png" alt="PulseFit Tracker"></div>
+          <div class="project-body">
+            <h3>PulseFit Tracker</h3>
+            <p>A workout and habit tracker designed to help users stay consistent with their fitness goals.</p>
+            <div class="project-links">
+              <a href="pulsefit.html" target="_blank" rel="noopener noreferrer">Live Demo</a>
+              <a href="[GitHub Repo URL]" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card glass">
+          <div class="project-img"><img src="media/PesoSplit Tracker Favicon.png" alt="PesoSplit Tracker"></div>
+          <div class="project-body">
+            <h3>PesoSplit Tracker</h3>
+            <p>A simple app to help users split expenses and manage shared costs with friends or family.</p>
+            <div class="project-links">
+              <a href="pesosplit.html" target="_blank" rel="noopener noreferrer">Live Demo</a>
+              <a href="[GitHub Repo URL]" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Get in <span class="accent">Touch</span></h2>
+        <p class="section-desc">Open to new opportunities and interesting collaborations.</p>
+      </div>
+
+      <div class="contact-wrapper">
+
+        <!-- Direct Message Form (Formspree first + Drive / Sheets second) -->
+        <div class="contact-card glass">
+          <p id="gatewayDesc">Formspree (text only) is selected first to keep file storage costs low. Switch to Drive / Sheets to add files.</p>
+
+          <div class="gateway-bar">
+            <div class="gateway-switch" role="group" aria-label="Message delivery option">
+              <div class="gateway-option">
+                <button type="button" class="gateway-btn active" data-gateway="formspree">Formspree (Text Only)</button>
+                <div class="gateway-tooltip" role="tooltip">
+                  <strong>Formspree:</strong> Text messages only — no file storage cost. File uploads are hidden here.
+                </div>
+              </div>
+              <div class="gateway-option">
+                <button type="button" class="gateway-btn" data-gateway="appscript">Drive / Sheets (Add Files)</button>
+                <div class="gateway-tooltip" role="tooltip">
+                  <strong>Drive / Sheets:</strong> Adds files (photos, videos, docs) saved to Google Drive &amp; logged to Sheets.
+                </div>
+              </div>
+            </div>
+            <span class="gateway-tip-note">Hover or long-press an option</span>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Your name" required autocomplete="name">
+            </div>
+
+            <div class="form-group">
+              <label for="email">Your Email</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+            </div>
+
+            <!-- Animated Collapsible File Attachments Section (hidden by default for Formspree text-only) -->
+            <div class="file-section collapsed" id="fileSection">
+              <div class="file-section-inner">
+                <label for="attachments">Attachments <span style="opacity:0.65;">(optional)</span></label>
+                <div class="file-dropzone" id="fileDropzone">
+                  <input type="file" id="attachments" name="attachments" multiple accept="*/*" disabled>
+                  <div class="dropzone-icon" aria-hidden="true">📎</div>
+                  <div class="dropzone-text">Drag &amp; drop files here or <span>browse</span></div>
+                  <div class="dropzone-hint">Photos, videos, PDFs, docs, zips — keep total upload under ~25 MB</div>
+                </div>
+                <div class="file-list" id="fileList"></div>
+              </div>
+            </div>
+
+            <!-- Formspree honeypot (spam protection) -->
+            <input type="text" name="_gotcha" style="display:none">
+
+            <p class="form-status" id="formStatus"></p>
+
+            <button type="submit" class="btn btn-primary btn-send" id="submitBtn">
+              <span class="spinner" aria-hidden="true"></span>
+              <span class="btn-label">Send Message</span>
+            </button>
+          </form>
+
+          <!-- Success state -->
+          <div class="form-success" id="formSuccess">
+            <div class="check">✓</div>
+            <h3>Message Sent!</h3>
+            <p id="successSubtext">Sent via Formspree (text only). Thank you for reaching out!</p>
+            <button type="button" class="btn btn-outline btn-another" id="sendAnotherBtn">
+              Send Another Message
+            </button>
+          </div>
+        </div>
+
+        <!-- Social links -->
+        <div class="contact-card glass">
+          <p>You can also find me here:</p>
+
+          <div class="contact-links">
+            <a href="mailto:johndenvercaballa27@gmail.com" class="contact-item">
+              <div class="icon icon-gmail">G</div>
+              <div>
+                <strong>Gmail</strong>
+                <span>johndenvercaballa27@gmail.com</span>
+              </div>
+            </a>
+
+            <a href="https://www.facebook.com/profile.php?id=61593231142021" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <div class="icon icon-fb">f</div>
+              <div>
+                <strong>Facebook</strong>
+                <span>John Denver Caballa</span>
+              </div>
+            </a>
+
+            <a href="https://www.linkedin.com/in/john-denver-caballa-b54ba0324/" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <div class="icon icon-li">in</div>
+              <div>
+                <strong>LinkedIn</strong>
+                <span>John Denver Caballa</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> John Denver Caballa. Built with HTML, CSS &amp; JavaScript.</p>
+    </div>
+  </footer>
+
+  <script>
+    const FORMSPREE_URL = "https://formspree.io/f/mqpbdlnd";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzMW1iaMGm0RFANLsHFY6awefFSpoQeUxt2NOiWcuMqTfc_TMWQXuEHoqGDeR__vsk/exec";
+    let activeGateway = "formspree";
+
+    // ========== DARK / LIGHT / PINK THEME TOGGLE ==========
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+    const themeLabel = document.getElementById("themeLabel");
+    const THEMES = ["dark", "light", "pink"];
+    const NEXT_THEME_UI = {
+      dark: { next: "light", label: "Light", aria: "Switch to light mode" },
+      light: { next: "pink", label: "Pink", aria: "Switch to pink mode" },
+      pink: { next: "dark", label: "Dark", aria: "Switch to dark mode" }
+    };
+
+    function applyTheme(theme, animate = false) {
+      const normalized = THEMES.includes(theme) ? theme : "dark";
+      htmlEl.setAttribute("data-theme", normalized);
+      try {
+        localStorage.setItem("portfolio_theme", normalized);
+      } catch (_) {}
+
+      const ui = NEXT_THEME_UI[normalized];
+      themeLabel.textContent = ui.label;
+      themeToggleBtn.setAttribute("aria-label", ui.aria);
+
+      if (animate) {
+        themeToggleBtn.classList.remove("switching");
+        void themeToggleBtn.offsetWidth;
+        themeToggleBtn.classList.add("switching");
+        setTimeout(() => themeToggleBtn.classList.remove("switching"), 500);
+      }
+    }
+
+    (function initTheme() {
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem("portfolio_theme");
+      } catch (_) {}
+      applyTheme(savedTheme || "dark", false);
+    })();
+
+    themeToggleBtn.addEventListener("click", () => {
+      const current = htmlEl.getAttribute("data-theme") || "dark";
+      const nextTheme = (NEXT_THEME_UI[current] || NEXT_THEME_UI.dark).next;
+      applyTheme(nextTheme, true);
+    });
+
+    // Graduation photo celebration
+    const graduationPhoto = document.querySelector(".photo-placeholder");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let lastPhotoCelebration = 0;
+    let celebrationTimeout;
+    let photoPointerInside = false;
+
+    function celebratePhoto() {
+      const now = Date.now();
+      if (now - lastPhotoCelebration < 350) return;
+      lastPhotoCelebration = now;
+      graduationPhoto.classList.add("celebrating");
+      clearTimeout(celebrationTimeout);
+      celebrationTimeout = setTimeout(() => graduationPhoto.classList.remove("celebrating"), 1100);
+
+      if (reducedMotion.matches) return;
+
+      const photoConfettiColors = getComputedStyle(htmlEl)
+        .getPropertyValue("--photo-confetti-colors")
+        .split(",")
+        .map(color => color.trim());
+      for (let i = 0; i < 10; i++) {
+        const piece = document.createElement("span");
+        const angle = (Math.PI * 2 * i) / 10 + (Math.random() - 0.5) * 0.45;
+        const distance = 55 + Math.random() * 75;
+        piece.className = "photo-confetti";
+        piece.setAttribute("aria-hidden", "true");
+        piece.style.setProperty("--confetti-left", `${42 + Math.random() * 16}%`);
+        piece.style.setProperty("--confetti-top", `${42 + Math.random() * 16}%`);
+        piece.style.setProperty("--confetti-x", `${Math.cos(angle) * distance}px`);
+        piece.style.setProperty("--confetti-y", `${Math.sin(angle) * distance - 28}px`);
+        piece.style.setProperty("--confetti-rotation", `${Math.random() * 540 - 270}deg`);
+        piece.style.setProperty("--confetti-color", photoConfettiColors[i % photoConfettiColors.length]);
+        graduationPhoto.appendChild(piece);
+        setTimeout(() => piece.remove(), 900);
+      }
+    }
+
+    graduationPhoto.addEventListener("click", (event) => {
+      if (event.pointerType === "touch" || !photoPointerInside) celebratePhoto();
+    });
+    graduationPhoto.addEventListener("pointerenter", (event) => {
+      photoPointerInside = true;
+      if (event.pointerType === "mouse" || event.pointerType === "pen") celebratePhoto();
+    });
+    graduationPhoto.addEventListener("pointerleave", () => {
+      photoPointerInside = false;
+    });
+    graduationPhoto.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        if (!event.repeat) celebratePhoto();
+      }
+    });
+
+    // Mobile menu
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+      });
+    });
+
+    // Header scroll effect
+    const header = document.getElementById("header");
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 40);
+    });
+
+    // Scroll reveal
+    const revealElements = document.querySelectorAll(
+      ".section-header, .about-card, .photo-placeholder, .project-card, .contact-card"
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+    );
+
+    revealElements.forEach((el) => observer.observe(el));
+
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // ========== DIRECT MESSAGE FORM (Formspree Text-Only First + Drive/Sheets Files) ==========
+    const form = document.getElementById("contactForm");
+    const statusEl = document.getElementById("formStatus");
+    const submitBtn = document.getElementById("submitBtn");
+    const btnLabel = submitBtn.querySelector(".btn-label");
+    const formSuccess = document.getElementById("formSuccess");
+    const successSubtext = document.getElementById("successSubtext");
+    const sendAnotherBtn = document.getElementById("sendAnotherBtn");
+    const gatewayDesc = document.getElementById("gatewayDesc");
+    const gatewayOptions = document.querySelectorAll(".gateway-option");
+    const gatewayBtns = document.querySelectorAll(".gateway-btn");
+
+    const fileSection = document.getElementById("fileSection");
+    const fileDropzone = document.getElementById("fileDropzone");
+    const fileInput = document.getElementById("attachments");
+    const fileList = document.getElementById("fileList");
+    let selectedFiles = [];
+
+    function setFileSectionVisible(visible) {
+      if (visible) {
+        fileSection.classList.remove("collapsed");
+        fileInput.disabled = false;
+      } else {
+        fileSection.classList.add("collapsed");
+        fileInput.disabled = true;
+        selectedFiles = [];
+        fileInput.value = "";
+        fileList.innerHTML = "";
+      }
+    }
+
+    function selectGateway(gateway) {
+      activeGateway = gateway;
+      gatewayBtns.forEach((b) => b.classList.toggle("active", b.dataset.gateway === gateway));
+      statusEl.textContent = "";
+      statusEl.className = "form-status";
+
+      if (gateway === "formspree") {
+        setFileSectionVisible(false);
+        gatewayDesc.textContent = "Formspree (text only): keeps file storage costs low; no files attached.";
+      } else {
+        setFileSectionVisible(true);
+        gatewayDesc.textContent = "Drive / Sheets (adds files): attach photos, videos, documents, or any file.";
+      }
+    }
+
+    function closeAllTooltips(exceptOption = null) {
+      gatewayOptions.forEach((opt) => {
+        if (opt !== exceptOption) {
+          opt.classList.remove("tooltip-open");
+        }
+      });
+    }
+
+    gatewayOptions.forEach((option) => {
+      const btn = option.querySelector(".gateway-btn");
+      const gateway = btn.dataset.gateway;
+      let longPressTimer = null;
+      let longPressTriggered = false;
+
+      btn.addEventListener("click", () => {
+        if (longPressTriggered) {
+          longPressTriggered = false;
+          return;
+        }
+        closeAllTooltips();
+        selectGateway(gateway);
+      });
+
+      btn.addEventListener(
+        "touchstart",
+        () => {
+          longPressTriggered = false;
+          btn.classList.add("long-pressing");
+          longPressTimer = setTimeout(() => {
+            longPressTriggered = true;
+            btn.classList.remove("long-pressing");
+            closeAllTooltips(option);
+            option.classList.add("tooltip-open");
+          }, 450);
+        },
+        { passive: true }
+      );
+
+      ["touchmove", "touchcancel"].forEach((evt) => {
+        btn.addEventListener(
+          evt,
+          () => {
+            clearTimeout(longPressTimer);
+            btn.classList.remove("long-pressing");
+          },
+          { passive: true }
+        );
+      });
+
+      btn.addEventListener("touchend", () => {
+        clearTimeout(longPressTimer);
+        btn.classList.remove("long-pressing");
+      });
+    });
+
+    document.addEventListener("touchstart", (e) => {
+      if (!e.target.closest(".gateway-option")) {
+        closeAllTooltips();
+      }
+    }, { passive: true });
+
+    function formatFileSize(bytes) {
+      if (bytes === 0) return "0 B";
+      const k = 1024;
+      const sizes = ["B", "KB", "MB", "GB"];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + " " + sizes[i];
+    }
+
+    function getFileIcon(type) {
+      if (type.startsWith("image/")) return "🖼️";
+      if (type.startsWith("video/")) return "🎬";
+      if (type.startsWith("audio/")) return "🎵";
+      if (type.includes("pdf")) return "📕";
+      if (type.includes("zip") || type.includes("rar") || type.includes("7z")) return "🗜️";
+      if (type.includes("word") || type.includes("document") || type.includes("text")) return "📄";
+      if (type.includes("sheet") || type.includes("excel")) return "📊";
+      return "📁";
+    }
+
+    function renderFileList() {
+      fileList.innerHTML = "";
+      selectedFiles.forEach((file, index) => {
+        const item = document.createElement("div");
+        item.className = "file-item";
+
+        let thumbEl;
+        if (file.type.startsWith("image/")) {
+          thumbEl = document.createElement("img");
+          thumbEl.className = "file-thumb";
+          thumbEl.alt = file.name;
+          thumbEl.src = URL.createObjectURL(file);
+        } else {
+          thumbEl = document.createElement("div");
+          thumbEl.className = "file-thumb";
+          thumbEl.textContent = getFileIcon(file.type || "");
+        }
+
+        const info = document.createElement("div");
+        info.className = "file-info";
+
+        const nameEl = document.createElement("div");
+        nameEl.className = "file-name";
+        nameEl.textContent = file.name;
+
+        const sizeEl = document.createElement("div");
+        sizeEl.className = "file-size";
+        sizeEl.textContent = formatFileSize(file.size);
+
+        info.appendChild(nameEl);
+        info.appendChild(sizeEl);
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "file-remove";
+        removeBtn.setAttribute("aria-label", `Remove ${file.name}`);
+        removeBtn.textContent = "×";
+        removeBtn.addEventListener("click", () => {
+          item.classList.add("removing");
+          setTimeout(() => {
+            selectedFiles.splice(index, 1);
+            renderFileList();
+          }, 220);
+        });
+
+        item.appendChild(thumbEl);
+        item.appendChild(info);
+        item.appendChild(removeBtn);
+        fileList.appendChild(item);
+      });
+    }
+
+    function addFiles(files) {
+      if (activeGateway === "formspree") return;
+      Array.from(files).forEach((file) => {
+        const exists = selectedFiles.some(
+          (f) => f.name === file.name && f.size === file.size && f.lastModified === file.lastModified
+        );
+        if (!exists) {
+          selectedFiles.push(file);
+        }
+      });
+      fileInput.value = "";
+      renderFileList();
+    }
+
+    fileInput.addEventListener("change", () => addFiles(fileInput.files));
+
+    ["dragenter", "dragover"].forEach((evt) => {
+      fileDropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        fileDropzone.classList.add("dragover");
+      });
+    });
+
+    ["dragleave", "drop"].forEach((evt) => {
+      fileDropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        fileDropzone.classList.remove("dragover");
+      });
+    });
+
+    fileDropzone.addEventListener("drop", (e) => {
+      if (e.dataTransfer && e.dataTransfer.files.length) {
+        addFiles(e.dataTransfer.files);
+      }
+    });
+
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || "");
+          const base64 = result.includes(",") ? result.split(",")[1] : result;
+          resolve({
+            name: file.name,
+            mimeType: file.type || "application/octet-stream",
+            base64
+          });
+        };
+        reader.onerror = () => reject(new Error(`Could not read ${file.name}`));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function setLoading(isLoading) {
+      submitBtn.disabled = isLoading;
+      submitBtn.classList.toggle("loading", isLoading);
+      btnLabel.textContent = isLoading ? "Sending..." : "Send Message";
+    }
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !email || !message) {
+        statusEl.textContent = "Please fill in all required fields.";
+        statusEl.className = "form-status show error";
+        return;
+      }
+
+      if (activeGateway === "appscript" && (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("YOUR_APPS_SCRIPT_WEB_APP_URL"))) {
+        statusEl.textContent = "Add your Google Apps Script Web App URL in the script first (or use Formspree).";
+        statusEl.className = "form-status show error";
+        return;
+      }
+
+      const filesToSend = activeGateway === "formspree" ? [] : selectedFiles;
+      const totalBytes = filesToSend.reduce((sum, f) => sum + f.size, 0);
+      if (totalBytes > 25 * 1024 * 1024) {
+        statusEl.textContent = "Total file size exceeds ~25 MB. Please select smaller files.";
+        statusEl.className = "form-status show error";
+        return;
+      }
+
+      setLoading(true);
+      statusEl.textContent = filesToSend.length
+        ? `Uploading ${filesToSend.length} file${filesToSend.length > 1 ? "s" : ""}...`
+        : "Sending...";
+      statusEl.className = "form-status show";
+
+      try {
+        if (activeGateway === "formspree") {
+          const formData = new FormData(form);
+          formData.delete("attachments");
+
+          const response = await fetch(FORMSPREE_URL, {
+            method: "POST",
+            body: formData,
+            headers: { Accept: "application/json" }
+          });
+
+          if (response.ok) {
+            successSubtext.textContent = "Sent via Formspree (text only). Thank you for reaching out!";
+            form.style.display = "none";
+            formSuccess.classList.add("show");
+            statusEl.className = "form-status";
+            setLoading(false);
+          } else {
+            const data = await response.json().catch(() => ({}));
+            const errorMsg =
+              data.errors && data.errors.length
+                ? data.errors.map((err) => err.message).join(" ")
+                : data.error || "Something went wrong. Please try again.";
+            statusEl.textContent = errorMsg;
+            statusEl.className = "form-status show error";
+            setLoading(false);
+          }
+          return;
+        }
+
+        const encodedFiles = await Promise.all(filesToSend.map(fileToBase64));
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            name,
+            email,
+            message,
+            files: encodedFiles
+          })
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.ok) {
+          successSubtext.textContent = "Your message and files were saved to Google Drive & Sheets.";
+          form.style.display = "none";
+          formSuccess.classList.add("show");
+          statusEl.className = "form-status";
+          setLoading(false);
+        } else {
+          statusEl.textContent = result.error || "Upload failed. Check your Apps Script deployment.";
+          statusEl.className = "form-status show error";
+          setLoading(false);
+        }
+      } catch (err) {
+        statusEl.textContent = "Network or script error. Please check your connection and endpoint.";
+        statusEl.className = "form-status show error";
+        setLoading(false);
+      }
+    });
+
+    sendAnotherBtn.addEventListener("click", () => {
+      form.reset();
+      selectedFiles = [];
+      renderFileList();
+      statusEl.textContent = "";
+      statusEl.className = "form-status";
+      formSuccess.classList.remove("show");
+      form.style.display = "flex";
+    });
+  </script>
+
+</body>
+
+</html>
